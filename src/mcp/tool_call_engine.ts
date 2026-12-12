@@ -422,6 +422,12 @@ export async function prepareToolCall(params: {
                 mcpSessionId: params.mcpSessionId,
             });
         }
+        if ('isSkipped' in tool.ajvValidate && tool.ajvValidate.isSkipped) {
+            log.info('Input validation skipped, the input is too costly to validate', {
+                toolName: tool.name,
+                mcpSessionId: params.mcpSessionId,
+            });
+        }
 
         const standbyRejection = buildLegacyMcpSyntaxRejection(tool.name, toolArgs.actor, Array.from(tools.keys()));
 
